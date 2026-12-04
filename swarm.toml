@@ -1,0 +1,110 @@
+# Host Swarm reads this file on every push. It holds no secrets: set APP_URL, APP_KEY and every password from
+# .env.example on the app's Environment Variables page in Host Swarm before the first deploy.
+
+[app]
+name = "medicalos"
+
+[containers.app]
+image = "ghcr.io/medicalos-pk/core"
+version = "0.9.1"
+command = "app"
+public = true
+port = 80
+volumes = ["./data/storage:/var/www/html/storage"]
+
+[containers.app.env]
+DB_CONNECTION = "mysql"
+DB_HOST = "mysql"
+DB_PORT = "3306"
+REDIS_HOST = "redis"
+CACHE_STORE = "redis"
+QUEUE_CONNECTION = "redis"
+ONLYOFFICE_INTERNAL_URL = "http://docs"
+INFLUXDB_URL = "http://influxdb:8086"
+PUSHER_HOST = "soketi"
+PUSHER_PORT = "6001"
+PUSHER_SCHEME = "http"
+APP_ENV = "production"
+APP_DEBUG = "false"
+
+# The scheduler runs migrations on start. Run exactly one.
+[containers.cron]
+image = "ghcr.io/medicalos-pk/core"
+version = "0.9.1"
+command = "cron"
+public = false
+volumes = ["./data/storage:/var/www/html/storage"]
+
+[containers.cron.env]
+DB_CONNECTION = "mysql"
+DB_HOST = "mysql"
+DB_PORT = "3306"
+REDIS_HOST = "redis"
+CACHE_STORE = "redis"
+QUEUE_CONNECTION = "redis"
+ONLYOFFICE_INTERNAL_URL = "http://docs"
+INFLUXDB_URL = "http://influxdb:8086"
+PUSHER_HOST = "soketi"
+PUSHER_PORT = "6001"
+PUSHER_SCHEME = "http"
+APP_ENV = "production"
+APP_DEBUG = "false"
+
+[containers.queue]
+image = "ghcr.io/medicalos-pk/core"
+version = "0.9.1"
+command = "queue"
+public = false
+volumes = ["./data/storage:/var/www/html/storage"]
+
+[containers.queue.env]
+DB_CONNECTION = "mysql"
+DB_HOST = "mysql"
+DB_PORT = "3306"
+REDIS_HOST = "redis"
+CACHE_STORE = "redis"
+QUEUE_CONNECTION = "redis"
+ONLYOFFICE_INTERNAL_URL = "http://docs"
+INFLUXDB_URL = "http://influxdb:8086"
+PUSHER_HOST = "soketi"
+PUSHER_PORT = "6001"
+PUSHER_SCHEME = "http"
+APP_ENV = "production"
+APP_DEBUG = "false"
+
+[containers.mysql]
+image = "mysql"
+version = "8.0"
+public = false
+volumes = ["./data/mysql:/var/lib/mysql"]
+
+[containers.redis]
+image = "redis"
+version = "7-alpine"
+public = false
+volumes = ["./data/redis:/data"]
+
+[containers.influxdb]
+image = "influxdb"
+version = "2.7"
+public = false
+volumes = ["./data/influxdb/data:/var/lib/influxdb2", "./data/influxdb/config:/etc/influxdb2"]
+
+[containers.influxdb.env]
+DOCKER_INFLUXDB_INIT_MODE = "setup"
+
+[containers.soketi]
+image = "quay.io/soketi/soketi"
+version = "1.6-16-alpine"
+public = false
+port = 6001
+
+[containers.docs]
+image = "onlyoffice/documentserver"
+version = "8.1"
+public = false
+volumes = ["./data/docs/data:/var/www/onlyoffice/Data", "./data/docs/logs:/var/log/onlyoffice"]
+
+[containers.docs.env]
+JWT_ENABLED = "true"
+JWT_HEADER = "Authorization"
