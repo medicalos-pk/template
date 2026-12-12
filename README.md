@@ -8,10 +8,13 @@ Host Swarm. No sign-up and no licence key.
 You need a Linux server or VPS with Docker and the Compose plugin. For a hospital we suggest 4 CPU cores, 8 GB RAM
 and 100 GB of SSD storage.
 
+Get the setup files from [medicalos.pk/get-started](https://medicalos.pk/get-started). They arrive by e-mail as a
+zip with this template and an `.env.example` that already holds your install's `APP_KEY`.
+
 ```bash
-git clone https://github.com/medicalos-pk/template.git medicalos
+unzip medicalos-setup.zip
 cd medicalos
-./setup.sh            # data folders, .env with random passwords, app key
+./setup.sh            # data folders, .env with random passwords
 docker compose up -d
 ```
 
@@ -47,9 +50,10 @@ Never commit passwords to the repository.
 
 ## Usage report
 
-Each install tells medicalos.pk once a day which hospital runs it, where it is and which version it's on: the
-hospital name, address, city, country, phone, email, address of the app, number of user accounts and version. It never
-sends patient or clinical data. The report is a condition of free use under the
+Each install tells medicalos.pk once a day which hospital runs it, where it is and what it runs on: the hospital
+name, address, city, country, phone, email, address of the app, number of user accounts, version, server environment
+(PHP, operating system, database), the setup download it came from and a SHA-256 fingerprint of `APP_KEY`. It never
+sends the key itself or any patient or clinical data. The report is a condition of free use under the
 [MedicalOS licence](https://github.com/medicalos-pk/core/blob/main/LICENSE).
 
 ## Licence

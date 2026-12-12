@@ -26,10 +26,14 @@ else
         printf '%s\n' "$line"
     done < .env.example > .env
 
-    version=$(grep '^MEDICALOS_VERSION=' .env | cut -d= -f2)
-    key=$(docker run --rm "ghcr.io/medicalos-pk/core:${version}" php artisan key:generate --show)
-    sed -i.bak "s#^APP_KEY=.*#APP_KEY=${key}#" .env
-    rm -f .env.bak
+    # The setup files from medicalos.pk come with their own APP_KEY; only a
+    # copy without one gets a new key here.
+    if grep -q '^APP_KEY=$' .env; then
+        version=$(grep '^MEDICALOS_VERSION=' .env | cut -d= -f2)
+        key=$(docker run --rm "ghcr.io/medicalos-pk/core:${version}" php artisan key:generate --show)
+        sed -i.bak "s#^APP_KEY=.*#APP_KEY=${key}#" .env
+        rm -f .env.bak
+    fi
     chmod 600 .env
     echo "Wrote .env. Keep a copy somewhere safe: without APP_KEY the encrypted patient fields can't be read."
 fi
