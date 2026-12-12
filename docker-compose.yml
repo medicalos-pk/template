@@ -6,6 +6,7 @@ x-medicalos: &medicalos
   restart: unless-stopped
   env_file: .env
   environment:
+    MEDICALOS_DEPLOYMENT: docker-compose
     DB_CONNECTION: mysql
     DB_HOST: ${DB_HOST:-mysql}
     DB_PORT: ${DB_PORT:-3306}
