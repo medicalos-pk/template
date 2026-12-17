@@ -27,7 +27,13 @@ Keep a copy of `.env` somewhere safe. Without its `APP_KEY` the encrypted patien
 
 **Back up** the `data/` folder. MedicalOS also takes its own daily database backup into `data/storage`.
 
-## Online with Host Swarm
+## Host Swarm template
+
+[`host-swarm/`](host-swarm/) is the MedicalOS template for the Host Swarm catalogue: `info.json`, `build.blade.php`,
+`update.blade.php` and `prompt.toml`. It runs the published image, so it needs no repository or code. See its
+[README](host-swarm/README.md).
+
+## Online with Host Swarm, from your own repository
 
 1. Create a repository from this template (**Use this template** on GitHub).
 2. In Host Swarm, create an app for your hospital and connect that repository. Host Swarm reads `swarm.toml`.
