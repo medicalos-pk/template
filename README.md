@@ -36,7 +36,7 @@ Keep a copy of `.env` somewhere safe. Without its `APP_KEY` the encrypted patien
    | Variable | Value |
    |---|---|
    | `APP_URL` | The address staff will open |
-   | `APP_KEY` | `docker run --rm ghcr.io/medicalos-pk/core:0.9.1 php artisan key:generate --show` |
+   | `APP_KEY` | `docker run --rm ghcr.io/medicalos-pk/core:0.9.2 php artisan key:generate --show` |
    | `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | Database name, user and a strong password |
    | `MYSQL_DATABASE`, `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_ROOT_PASSWORD` | The same database, user and passwords for the `mysql` container |
    | `INFLUXDB_TOKEN`, `INFLUXDB_ORG`, `INFLUXDB_BUCKET` | Metrics store; repeat as `DOCKER_INFLUXDB_INIT_*` for `influxdb` |

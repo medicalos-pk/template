@@ -6,7 +6,7 @@ name = "medicalos"
 
 [containers.app]
 image = "ghcr.io/medicalos-pk/core"
-version = "0.9.1"
+version = "0.9.2"
 command = "app"
 public = true
 port = 80
@@ -30,7 +30,7 @@ APP_DEBUG = "false"
 # The scheduler runs migrations on start. Run exactly one.
 [containers.cron]
 image = "ghcr.io/medicalos-pk/core"
-version = "0.9.1"
+version = "0.9.2"
 command = "cron"
 public = false
 volumes = ["./data/storage:/var/www/html/storage"]
@@ -52,7 +52,7 @@ APP_DEBUG = "false"
 
 [containers.queue]
 image = "ghcr.io/medicalos-pk/core"
-version = "0.9.1"
+version = "0.9.2"
 command = "queue"
 public = false
 volumes = ["./data/storage:/var/www/html/storage"]
