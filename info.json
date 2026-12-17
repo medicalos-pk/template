@@ -1,0 +1,205 @@
+{
+  "name": "MedicalOS",
+  "slug": "medicalos",
+  "type": "stack",
+  "description": "MedicalOS hospital management (reception, billing, OPD, wards, emergency, lab, radiology, pharmacy, accounting and compliance), with a managed MySQL 8 database, Redis, daily backups and automatic HTTPS. Free for your own hospital. No GitHub repository needed.",
+  "version": "1.0.0",
+  "is_public": true,
+  "catalogue": true,
+  "org_slug": "afaryab",
+  "min_replicas": 1,
+  "containers": [
+    {
+      "name": "App Container",
+      "slug": "app",
+      "image": "ghcr.io/medicalos-pk/core",
+      "version": "0.9.2",
+      "registry": "ghcr.io",
+      "service_type": "app",
+      "network": "public",
+      "is_public_facing": true,
+      "domain_slug_prefix": null,
+      "port": 80,
+      "min_cpu": 0.25,
+      "min_memory": 512,
+      "max_cpu": 1,
+      "max_memory": 1024,
+      "commands": [
+        "app"
+      ],
+      "volumes": {
+        "./storage/app": "/var/www/html/storage"
+      },
+      "env_variables": {},
+      "temporary": false,
+      "replicable": true,
+      "min_replicas": 1,
+      "max_replicas": 5
+    },
+    {
+      "name": "Scheduler",
+      "slug": "cron",
+      "image": "ghcr.io/medicalos-pk/core",
+      "version": "0.9.2",
+      "registry": "ghcr.io",
+      "service_type": "worker",
+      "network": "internal",
+      "is_public_facing": false,
+      "domain_slug_prefix": null,
+      "port": null,
+      "min_cpu": 0.1,
+      "min_memory": 256,
+      "max_cpu": 0.5,
+      "max_memory": 512,
+      "commands": [
+        "cron"
+      ],
+      "volumes": {
+        "./storage/app": "/var/www/html/storage"
+      },
+      "env_variables": {},
+      "temporary": false,
+      "replicable": false,
+      "min_replicas": 1,
+      "max_replicas": 1
+    },
+    {
+      "name": "Queue Worker",
+      "slug": "queue",
+      "image": "ghcr.io/medicalos-pk/core",
+      "version": "0.9.2",
+      "registry": "ghcr.io",
+      "service_type": "worker",
+      "network": "internal",
+      "is_public_facing": false,
+      "domain_slug_prefix": null,
+      "port": null,
+      "min_cpu": 0.1,
+      "min_memory": 256,
+      "max_cpu": 0.5,
+      "max_memory": 512,
+      "commands": [
+        "queue"
+      ],
+      "volumes": {
+        "./storage/app": "/var/www/html/storage"
+      },
+      "env_variables": {},
+      "temporary": false,
+      "replicable": true,
+      "min_replicas": 1,
+      "max_replicas": 3
+    },
+    {
+      "name": "Database Container",
+      "slug": "db",
+      "image": "mysql",
+      "version": "8.0",
+      "registry": "docker.io",
+      "service_type": "db",
+      "network": "internal",
+      "is_public_facing": false,
+      "domain_slug_prefix": null,
+      "port": null,
+      "min_cpu": 0.25,
+      "min_memory": 512,
+      "max_cpu": 1,
+      "max_memory": 1024,
+      "commands": [],
+      "volumes": {
+        "./database/mysql": "/var/lib/mysql"
+      },
+      "env_variables": {},
+      "temporary": false,
+      "replicable": false,
+      "min_replicas": 1,
+      "max_replicas": 1
+    },
+    {
+      "name": "Cache and Queue (Redis)",
+      "slug": "redis",
+      "image": "redis",
+      "version": "7-alpine",
+      "registry": "docker.io",
+      "service_type": "cache",
+      "network": "internal",
+      "is_public_facing": false,
+      "domain_slug_prefix": null,
+      "port": null,
+      "min_cpu": 0.05,
+      "min_memory": 32,
+      "max_cpu": 0.25,
+      "max_memory": 256,
+      "commands": [],
+      "volumes": {
+        "./cache/redis": "/data"
+      },
+      "env_variables": {},
+      "temporary": false,
+      "replicable": false,
+      "min_replicas": 1,
+      "max_replicas": 1
+    }
+  ],
+  "commands": [
+    {
+      "name": "Run migrations",
+      "container": "cron",
+      "commands": [
+        "php /var/www/html/artisan migrate --force"
+      ],
+      "top_up_cost": 0
+    },
+    {
+      "name": "Clear caches",
+      "container": "app",
+      "commands": [
+        "php /var/www/html/artisan optimize:clear",
+        "php /var/www/html/artisan config:cache",
+        "php /var/www/html/artisan route:cache",
+        "php /var/www/html/artisan view:cache"
+      ],
+      "top_up_cost": 0
+    },
+    {
+      "name": "Send usage report",
+      "container": "cron",
+      "commands": [
+        "php /var/www/html/artisan medicalos:report-usage"
+      ],
+      "top_up_cost": 0
+    },
+    {
+      "name": "Refresh table statistics",
+      "container": "cron",
+      "commands": [
+        "php /var/www/html/artisan db:analyze-tables"
+      ],
+      "top_up_cost": 0
+    },
+    {
+      "name": "Send error reports now",
+      "container": "cron",
+      "commands": [
+        "php /var/www/html/artisan medicalos:send-error-reports"
+      ],
+      "top_up_cost": 0
+    },
+    {
+      "name": "Back up now",
+      "container": "cron",
+      "commands": [
+        "php /var/www/html/artisan backup:run"
+      ],
+      "top_up_cost": 0
+    }
+  ],
+  "build_wait_minutes": 5,
+  "deploy_timeout_minutes": 30,
+  "pre_build": [],
+  "post_build": [],
+  "pre_deploy": [],
+  "post_deploy": [],
+  "group_title": "Healthcare",
+  "protected": false
+}

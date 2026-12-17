@@ -1,0 +1,52 @@
+# Asked on the create page before MedicalOS is deployed. The answers reach the
+# stack file as $prompt['…'] and are used once, by medicalos_setup: it creates
+# the first administrator and fills in Hospital Settings when the database has
+# no user yet. They are never read again, so none of them is editable: change
+# them inside MedicalOS afterwards (Profile, Hospital Settings).
+
+[question.MEDICALOS_HOSPITAL_NAME]
+label = "Hospital name"
+type = "text"
+required = true
+editable = false
+help = "Printed on slips, reports and certificates. You can change it later in Hospital Settings."
+
+[question.MEDICALOS_HOSPITAL_CITY]
+label = "City"
+type = "text"
+required = true
+editable = false
+
+[question.MEDICALOS_HOSPITAL_COUNTRY]
+label = "Country"
+type = "text"
+required = true
+default = "Pakistan"
+editable = false
+
+[question.MEDICALOS_ADMIN_NAME]
+label = "Administrator name"
+type = "text"
+required = true
+editable = false
+
+[question.MEDICALOS_ADMIN_MOBILE]
+label = "Administrator mobile"
+type = "text"
+required = true
+editable = false
+help = "With the country code, e.g. +923001234567. You can sign in with it."
+
+[question.MEDICALOS_ADMIN_EMAIL]
+label = "Administrator e-mail"
+type = "email"
+required = true
+editable = false
+help = "You sign in to MedicalOS with this address or the mobile number."
+
+[question.MEDICALOS_ADMIN_PASSWORD]
+label = "Administrator password"
+type = "password"
+required = true
+editable = false
+help = "At least 8 characters. Keep it somewhere safe; it is not shown again."
