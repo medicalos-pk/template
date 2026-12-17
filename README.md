@@ -126,27 +126,3 @@ redeploy. `cron` applies the new migrations when it starts. Then run **Refresh t
 
 The `ghcr.io/medicalos-pk/core` image must be public on GitHub Container Registry, or the swarm must have
 credentials for it.
-
-## Without Host Swarm: Docker Compose
-
-You need a Linux server or VPS with Docker and the Compose plugin. For a hospital we suggest 4 CPU cores, 8 GB RAM
-and 100 GB of SSD storage.
-
-Get the setup files from [medicalos.pk/get-started](https://medicalos.pk/get-started). They arrive by e-mail as a
-zip with `docker-compose.yml`, `setup.sh` and an `.env.example` that already holds your install's `APP_KEY`.
-
-```bash
-unzip medicalos-setup.zip
-cd medicalos
-./setup.sh            # data folders, .env with random passwords
-docker compose up -d
-```
-
-Open the address you gave `setup.sh` and register. The first account becomes the administrator. Then open
-**Hospital Settings** and enter the hospital's name, address, city, country and logo.
-
-Keep a copy of `.env` somewhere safe. Without its `APP_KEY` the encrypted patient fields can't be read.
-
-**Update:** set `MEDICALOS_VERSION` in `.env` to the new version, then run `docker compose pull && docker compose up -d`.
-
-**Back up** the `data/` folder. MedicalOS also takes its own daily database backup into `data/storage`.
